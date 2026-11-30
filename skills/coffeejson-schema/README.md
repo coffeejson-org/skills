@@ -38,10 +38,8 @@ everywhere but one. A link to another repository's file would resolve nowhere,
 so those paths are code spans instead.
 
 **The compatibility posture is cited, never restated.** The specification
-states a *condition*, meaning the latitude holds while there is one
-implementation and ends at first outside adoption. A skill that hard-coded
-which side of that line the format is on would be wrong the day it moved, and
-wrong silently. So the skill sends the reader to the section.
+states the policy, and the skill sends the reader to the section rather than
+restating it.
 
 **No consumer is a design constraint.** The rule exists because the pull is
 constant and reads as reasonable every time. An application's model, storage or

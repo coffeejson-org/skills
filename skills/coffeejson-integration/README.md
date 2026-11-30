@@ -83,10 +83,9 @@ corpora grow. The skill names the directories and the vectors file, which stay
 true.
 
 **The compatibility posture is cited, never restated.** The specification
-states a condition, meaning the latitude holds while there is one
-implementation and ends at first outside adoption. A skill that hard-coded
-which side of that line the format is on would be wrong the day it moved, and
-wrong silently.
+states the policy: a minor adds, a minor may correct, a break waits for a
+major. A skill that restated it would go stale when the chapter changed, and
+silently.
 
 **No consumer is named.** A consequence is stated as the format's, never as one
 implementation's experience of it. The format's own registry is where
@@ -115,10 +114,9 @@ payload, so a second channel never changes the parser. `consuming.md` section 1
 carries it now.
 
 **Validates against a moving schema,** meaning a build-time check breaks when
-the format changes in place. The body once said to pin a copy of the schema
+the schema moves in a minor. The body once said to pin a copy of the schema
 when validating at build time, and to read `docs/spec/07-versioning.md`,
-section Evolving 1.x in place, rather than assume which side of its line the
-format is on. The update pass in `conformance.md` re-pins it now.
+section How the format changes, rather than assume nothing tightens. The update pass in `conformance.md` re-pins it now.
 
 **Picks the row that sounds most complete,** meaning direct or generated
 mapping for a product that only renders. The table once opened with *read the

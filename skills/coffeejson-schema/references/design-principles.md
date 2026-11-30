@@ -244,26 +244,11 @@ generalized to structure through `basis`.
 
 ## 9. Compatibility posture
 
-`docs/spec/07-versioning.md`, section Evolving 1.x in place, states the
-condition rather than a date. While CoffeeJSON has a single implementer and no
-second consumer to keep compatible, the format may evolve directly, relocating
-or removing a field included, and no compatibility shim ships with the change.
-A breaking change ships as the next minor, and its `CHANGELOG.md` entry says
-**Breaking**. `2.0` is kept for a fundamental change. The `$id` stays put
-because it names the major line, and `CHANGELOG.md` records every change.
-**That latitude ends at first outside adoption**, after which the additive-only
-rules bind unconditionally.
-
-Read the section rather than assuming. Two consequences follow from whichever
-side of the line the format is on.
-
-- While the latitude holds, a better name or shape is worth taking, and a worse
-  shape is never kept merely because it exists. It also argues for shipping the
-  smallest right format, which is what makes reductions worth proposing now.
-- Once it ends, a removal, a type change, a repurposed value and a newly
-  required field are each a major version, so the caution about what can never
-  be cleanly removed applies in full.
-
-Either way, a change in place costs a migration of every document already
-minted by every producer, and that cost grows with each one. It is still the
-right call while a better design is available.
+`docs/spec/07-versioning.md`, section How the format changes, states the
+policy. A minor adds optional members. A minor may correct: tighten validation
+where a value was never meaningful or the prose ruled it out, listed under
+**Corrected** with what a reader does with an old document. A break waits for
+the next major, deprecated in a minor first. A removal, a type change, a
+repurposed value and a newly required field are all breaks, so the caution
+about what can never be cleanly removed applies in full. The `$id` stays put
+because it names the major line.

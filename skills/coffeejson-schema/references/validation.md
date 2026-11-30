@@ -127,8 +127,7 @@ recommendations, ranked by user impact. Route design smells to
   a tasting.
 - The keyword set stays inside draft-07 plus the three renames the schema
   already uses.
-- `$id` and the version pattern are unchanged while the evolve-in-place clause
-  holds.
+- `$id` and the version pattern are unchanged within a major.
 - `$comment` and description prose still match reality after the diff.
 
 **Corpus parity**

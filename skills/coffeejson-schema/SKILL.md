@@ -42,12 +42,9 @@ by the path. `https://coffeejson.org/llms.txt` indexes them.
    already named with a stated scope. Closed issues and closed pull requests
    for proposals the format has already answered. Cite what you find. A
    proposal that engages the record and argues better is welcome.
-4. **Check the compatibility posture.** `docs/spec/07-versioning.md`, section
-   Evolving 1.x in place, says whether the format may still change shape in
-   place with no compatibility shim, and states the condition that ends that
-   latitude. Read the section rather than assuming which side of the line the
-   format is on today. A breaking change ships as the next minor, and its
-   changelog entry says **Breaking**.
+4. **Check the policy.** `docs/spec/07-versioning.md`, section How the format
+   changes. A minor adds; a minor may correct, with an entry under
+   **Corrected**; a break waits for a major, deprecated in a minor first.
 5. **Run the harness.** `pnpm install` then `pnpm test`. Report a red base
    before you add to it.
 

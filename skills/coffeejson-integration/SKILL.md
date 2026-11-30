@@ -24,7 +24,7 @@ optional.
 | The one rule everything leans on | `docs/spec/01-overview.md`, section The forward-compatibility contract |
 | How bytes move, and what a payload may be | `docs/transport.md` |
 | Field inventory, and what a field means | `docs/schema/coffeejson-1.0.schema.json`; `docs/spec/02-envelope.md` through `06-vocabularies.md`, prose winning |
-| Whether the format may still move under you | `docs/spec/07-versioning.md`, section Evolving 1.x in place |
+| How the format may change under you | `docs/spec/07-versioning.md`, section How the format changes |
 | Your executable test suite | `fixtures/valid/`, `fixtures/invalid/`, `fixtures/transport/scan-vectors.json` |
 | How to get listed | `registries/implementations.json` |
 

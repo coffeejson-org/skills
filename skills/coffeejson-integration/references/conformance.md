@@ -79,12 +79,13 @@ rather than a certification, and it buys visibility, never interoperability.
 
 What the format promises you, from `docs/spec/07-versioning.md`.
 
-- **Within a major, every change is additive and optional.** New optional
-  fields and new enum values arrive, and a document valid against 1.0 stays
-  valid against 1.x. You ignore what you do not recognize, so a minor you have
-  not adopted cannot break you.
-- **A breaking change bumps the major.** Removing a field, changing a type,
-  repurposing a value, or making an optional field required.
+- **Within a major, a minor adds optional fields and values.** You ignore what
+  you do not recognize. A minor may also **correct** a value that was never
+  meaningful; the changelog says what to do with an old document. A meaningful
+  document keeps its meaning.
+- **A break waits for the next major, deprecated in a minor first.** Removing a
+  field, changing a type, repurposing a value, or making an optional field
+  required.
 - **A registry entry is a data change.** A new gear slug or varietal alias
   bumps nothing, and a consumer that has not synced falls back per the
   vocabulary's rule.
@@ -101,14 +102,9 @@ Both traps are named in `docs/spec/07-versioning.md`, and they are worth
 knowing as a consumer because they are the reason your reader does not have to
 defend against those cases.
 
-**Check the compatibility posture rather than assuming it.**
-`docs/spec/07-versioning.md`, section Evolving 1.x in place, states a
-condition, not a date. While that clause holds the format may still change
-shape in place, relocating or removing a field included, and a breaking change
-ships as the next minor with a changelog entry that says **Breaking**. That
-latitude ends at first outside adoption, after which the additive rules bind
-unconditionally. Read the section. A consumer that assumed the wrong
-side of that line is wrong silently.
+**Read the policy.** `docs/spec/07-versioning.md`, section How the format
+changes: a minor adds, a minor may correct, a break waits for a major. The
+changelog's **Corrected** entries are what your reader checks on a new minor.
 
 ### The update pass, when the format or an SDK has moved
 

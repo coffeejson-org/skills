@@ -39,10 +39,10 @@ using a skill on real work.
 - **The skills do not overlap.** A line belonging to another of the three
   moves rather than being repeated. Where two meet, each states the route out
   and stops. The skill READMEs carry the seams.
-- **State a condition, never a date or a status.** The format's compatibility
-  latitude ends at first outside adoption, not on a calendar. A skill
-  hard-coding which side of that line the format is on is wrong the day it
-  moves, and wrong silently.
+- **State a condition, never a date or a status.** The format's policy
+  is its versioning chapter's, section How the format changes: a minor adds, a
+  minor may correct, and a break waits for a major. A skill that restates it is
+  wrong the day it moves, and wrong silently.
 - **No consumer is named.** The format's own registry lists implementations.
   A skill routes by role, so it says what a consumer is and is not evidence
   for, and never which one.
