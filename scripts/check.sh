@@ -19,7 +19,14 @@
 #    The patterns are generic on purpose. Naming the specific strings to look
 #    for would put them in a tracked file, which is the thing the check exists
 #    to prevent. What no pattern catches, meaning another project's name in
-#    prose, is a reading job, and CLAUDE.md carries it as an invariant.
+#    prose, is a reading job, and AGENTS.md carries it as an invariant.
+# 6. The root plugin.json is an Agent Plugins manifest, and
+#    .claude-plugin/plugin.json has the same bytes. A client rejects a plugin
+#    whose manifest has no $schema. The copy is not a link, because a checkout
+#    without symlink support turns one into a text file holding a path.
+# 7. A skill file names its references by path from the skill root, which is what
+#    the Agent Skills specification asks, and each one named exists. README.md is
+#    exempt from the path rule, because no run reads it.
 #
 # Most token scans skip this file, because their patterns are literal strings
 # that match their own source. The decision-code scan does not skip it. Its
@@ -145,6 +152,79 @@ if [ -s "$tmp/linkfail" ]; then
   fail=1
 else
   echo "ok: every skill link resolves inside its own skill directory"
+fi
+
+# ------------------------------------------------------------ reference spans
+
+for md in skills/*/SKILL.md skills/*/README.md skills/*/references/*.md; do
+  [ -f "$md" ] || continue
+  root=$(printf '%s\n' "$md" | awk -F/ '{print $1"/"$2}')
+  awk '{
+    s = $0
+    while (match(s, /`[^`]+`/)) {
+      print substr(s, RSTART + 1, RLENGTH - 2)
+      s = substr(s, RSTART + RLENGTH)
+    }
+  }' "$md" | sort -u | while IFS= read -r span; do
+    case "$span" in
+      references/*.md)
+        [ -f "$root/$span" ] || {
+          echo "FAIL: $md names \`$span\`, which does not exist in $root"
+          echo x >>"$tmp/reffail"
+        }
+        ;;
+      */* | README.md | SKILL.md) ;;
+      *.md)
+        case "$md" in */README.md) continue ;; esac
+        [ -f "$root/references/$span" ] && {
+          echo "FAIL: $md names \`$span\` by bare name. Write \`references/$span\`, the path from the skill root"
+          echo x >>"$tmp/reffail"
+        }
+        ;;
+    esac
+  done
+done
+if [ -s "$tmp/reffail" ]; then
+  fail=1
+else
+  echo "ok: every reference is named by its path from the skill root, and exists"
+fi
+
+# ------------------------------------------------------------ plugin manifest
+
+schema_id='https://agent-plugins.org/schemas/1.0.0/plugin.schema.json'
+vendor=.claude-plugin/plugin.json
+pfail=0
+pbad() { echo "FAIL: $1"; pfail=1; }
+
+if [ ! -f plugin.json ]; then
+  pbad "no plugin.json at the root, so an Agent Plugins client finds no plugin"
+else
+  [ -L plugin.json ] && pbad "plugin.json is a link. It must be the real file"
+  [ -L "$vendor" ] && pbad "$vendor is a link. Copy plugin.json over it"
+  # Top-level keys sit at two spaces, which is how this file is written.
+  awk -F'"' '/^  "/ { print $2 }' plugin.json >"$tmp/keys"
+  for key in $(cat "$tmp/keys"); do
+    case "$key" in
+      '$schema'|name|version|description|author|homepage|repository|license|keywords|extensions) ;;
+      *) pbad "plugin.json has the top-level key '$key', outside the Agent Plugins set" ;;
+    esac
+  done
+  value=$(awk -F'"' '/^  "\$schema":/ { print $4; exit }' plugin.json)
+  [ "$value" = "$schema_id" ] || pbad "plugin.json \$schema is '$value', not $schema_id"
+  pname=$(awk -F'"' '/^  "name":/ { print $4; exit }' plugin.json)
+  if [ "${#pname}" -gt 64 ] ||
+    ! printf '%s\n' "$pname" | grep -Eq '^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$' ||
+    printf '%s\n' "$pname" | grep -Eq -e '--|\.\.'; then
+    pbad "plugin.json name '$pname' is not a valid Agent Plugins name"
+  fi
+  [ -f "$vendor" ] || pbad "no $vendor, which Claude Code reads"
+  cmp -s plugin.json "$vendor" || pbad "$vendor does not match plugin.json. Copy plugin.json over it"
+fi
+if [ "$pfail" -eq 0 ]; then
+  echo "ok: plugin.json is an Agent Plugins manifest and $vendor matches it"
+else
+  fail=1
 fi
 
 # ------------------------------------------------- paths into the format repo

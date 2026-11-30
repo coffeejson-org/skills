@@ -34,6 +34,10 @@ As a Claude Code plugin.
 /plugin install coffeejson@coffeejson
 ```
 
+In another client that reads [Agent Plugins](https://agent-plugins.org), give it
+this repository as the plugin directory. The root `plugin.json` is the manifest,
+and the client's own documentation says how it installs one.
+
 Each skill uses only the [Agent Skills](https://agentskills.io/specification)
 specification's fields, so any harness that reads `SKILL.md` runs it. Installed
 alone a skill is whole, because nothing in its folder points outside it.
@@ -72,7 +76,7 @@ each rule is there, and how to tune the skill when a run goes wrong.
 - [skills/coffeejson-integration/README.md](skills/coffeejson-integration/README.md)
 - [skills/coffeejson-author/README.md](skills/coffeejson-author/README.md)
 
-[CLAUDE.md](CLAUDE.md) covers the repository.
+[AGENTS.md](AGENTS.md) covers the repository.
 
 `sh scripts/check.sh` is the one mechanical check, and continuous integration
 runs it on every push and pull request.

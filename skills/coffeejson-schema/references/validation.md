@@ -87,7 +87,7 @@ JSON Schema cannot express equality with the base array's length.
 
 Walk the schema, and any diff under review, against this list. Findings are
 recommendations, ranked by user impact. Route design smells to
-`change-checklist.md`.
+`references/change-checklist.md`.
 
 **Per property**
 
@@ -171,6 +171,6 @@ proposal. **New.** **Already decided, adoption pending.** **Previously
 considered and parked.** Report the second and the third rather than
 re-proposing them, and if the pass concludes a settled answer is wrong for the
 format, contest it inside its bucket with the argument, per
-`change-checklist.md` section 0.
+`references/change-checklist.md` section 0.
 
 Close with anything that should become a Decisions row rather than a fix.

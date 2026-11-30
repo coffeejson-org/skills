@@ -46,7 +46,7 @@ validate again. There is no step after this one that catches what it caught.
 
 ## What a validator cannot catch
 
-Every rule in `source-rules.md`. A fabricated temperature, a computed ratio, a
+Every rule in `references/source-rules.md`. A fabricated temperature, a computed ratio, a
 merged pair of sources and a translated description all validate perfectly. A
 document that validates is well-formed, not faithful, and faithfulness is
 checked by reading the source beside the document.

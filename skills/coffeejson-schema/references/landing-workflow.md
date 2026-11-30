@@ -36,7 +36,7 @@ is the evidence that the gap is real.
 2. **Run the harness** and confirm the wrong result out loud. This is the
    evidence the change does something.
 3. **Change the schema,** in `docs/schema/coffeejson-1.0.schema.json`, with a
-   description that meets the convention lint in `validation.md` section 3.
+   description that meets the convention lint in `references/validation.md` section 3.
    Reuse `$defs`. Follow the shape the design settled on. Regenerate the
    authoring variant rather than hand-editing it, and add the new member to its
    closed list where the change is wording a localization carries.

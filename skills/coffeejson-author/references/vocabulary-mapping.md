@@ -109,7 +109,7 @@ Never invent a level the source does not imply. Where the roaster states no
 level at all, the field is absent.
 
 `roast_agtron` is a separate and stricter matter, covered in
-`source-rules.md`.
+`references/source-rules.md`.
 
 ## Gear
 

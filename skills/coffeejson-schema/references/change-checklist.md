@@ -1,7 +1,7 @@
 # Designing a schema change, the checklist and the lenses
 
 Use this for every change kind, meaning a new field, a rename, a structural
-reshape, or a reduction. Read `design-principles.md` first. This file is the
+reshape, or a reduction. Read `references/design-principles.md` first. This file is the
 working procedure.
 
 The goal is a recommendation a maintainer can act on in one read. That is the
@@ -69,7 +69,7 @@ inventing a near-duplicate shape.
 
 - **Enumerable value?** Pick the vocabulary tier, meaning closed enum, open
   registry, or free string. The dividing line and the fallback taxonomy are in
-  `design-principles.md` section 2. A closed enum must state its unknown-value
+  `references/design-principles.md` section 2. A closed enum must state its unknown-value
   handling and gain a `06-vocabularies.md` section plus an index row.
 - **Dimensioned quantity, where the unit choice varies by producer?** A
   Measurement object with semantic unit ids. A new dimension gets a new `$def`
@@ -183,7 +183,7 @@ stays self-similar.
 ## 6. Reductions
 
 Hunt these actively during a review pass, because the compatibility window
-described in `design-principles.md` section 9 is the only cheap time to remove
+described in `references/design-principles.md` section 9 is the only cheap time to remove
 anything.
 
 - **Tier violations,** meaning personal, inventory, commercial or third-party
@@ -220,4 +220,4 @@ the issue thread, using the field-proposal template, before any code.
    fork, the options with their trade-offs, and your recommendation. If there
    are none, say "no open decisions, ready to land".
 5. The landing surface list, meaning which spec files, fixtures and vocabulary
-   sections this will touch. That feeds `landing-workflow.md`.
+   sections this will touch. That feeds `references/landing-workflow.md`.
