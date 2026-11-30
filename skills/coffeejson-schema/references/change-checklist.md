@@ -153,7 +153,8 @@ localization `$def` and to the authoring schema's closed member list.
 
 A rename is justified when the current name lies or collides. That is semantic
 drift, a meaning or unit inversion, "Ref" overloaded onto a rich object, or a
-schema.org equivalent whose name differs for no reason.
+schema.org equivalent whose name differs for no reason. Renaming a shipped
+member is a break, so it waits for the next major, deprecated in a minor first.
 
 The cost is the surface sweep, meaning the schema, the authoring generator, the
 spec prose, the fixtures, the recipe corpus, the documentation examples, and
@@ -167,7 +168,8 @@ wastes a review cycle. One that engages it is welcome.
 ## 5. Reshapes
 
 The recurring, proven moves. Each names the pattern it follows, so the format
-stays self-similar.
+stays self-similar. A reshape that changes what a meaningful document means or
+how it is shaped is a break and waits for the next major.
 
 - **String to structured object,** when the string was hiding members. A bare
   roaster name became a `party` with a name, a URL, a type and a role.
@@ -182,9 +184,9 @@ stays self-similar.
 
 ## 6. Reductions
 
-Hunt these actively during a review pass, because the compatibility window
-described in `references/design-principles.md` section 9 is the only cheap time to remove
-anything.
+Hunt these actively during a review pass, and hardest before a member ships.
+Removing a shipped member is a break, so it waits for the next major,
+deprecated in a minor first (`references/design-principles.md` section 9).
 
 - **Tier violations,** meaning personal, inventory, commercial or third-party
   judgment state that slipped in.
@@ -197,10 +199,11 @@ anything.
   extensibility lean protects shapes with a named future, not fields nobody can
   articulate a producer for.
 
-For each candidate, recommend one rung on the ladder. **Remove**, while the
-window holds. **Demote**, meaning structured back to free text until evidence
-arrives. **Merge**. **Reserve by name**, meaning remove the field and name the
-concept in `docs/spec/07-versioning.md`.
+For each candidate, recommend one rung on the ladder. **Remove**. **Demote**,
+meaning structured back to free text until evidence arrives. **Merge**.
+**Reserve by name**, meaning remove the field and name the concept in
+`docs/spec/07-versioning.md`. On a member that has shipped, each rung is a
+break, so say which minor deprecates it.
 
 A removal is always a Decisions row. Never execute one on your own authority,
 and record what evidence would bring the concept back.

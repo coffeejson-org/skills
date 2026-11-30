@@ -122,8 +122,8 @@ proportions all move. The skill names directories and conditions, which stay
 true.
 
 **The compatibility posture is not restated.** This skill writes documents
-against the current schema, and nothing in it depends on which side of the
-adoption line the format is on. The one place a reader needs that is a field
+against the current schema, and nothing in it depends on how the format
+changes. The one place a reader needs that is a field
 proposal, which is a pointer to `CONTRIBUTING.md`.
 
 **No consumer, roaster or publication is named.** The examples are shapes, not

@@ -51,7 +51,8 @@ is the evidence that the gap is real.
    `docs(spec): author and based_on attribution prose`, then
    `test(fixtures): ...` where fixtures land separately.
 
-**A rename or a removal inverts the cycle.** Update the schema and every
+**A rename or a removal inverts the cycle.** On a shipped member it lands in a
+major, after a minor that deprecates it. Update the schema and every
 fixture, example and corpus use in one commit, because the harness enforces the
 sweep and a stale use fails. Pin the old shape as rejected in an invalid
 fixture only where the old key would now be a silent no-op worth catching in
